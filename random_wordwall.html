@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>生成式AI學習夥伴挑戰活動</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #f0f9ff, #cbebff);
+      text-align: center;
+      padding: 100px 20px;
+      color: #333;
+    }
+    h1 {
+      font-size: 32px;
+      color: #0078d7;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    button {
+      background-color: #0078d7;
+      color: white;
+      font-size: 20px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    .result {
+      font-size: 22px;
+      margin-top: 30px;
+      display: none;
+    }
+  </style>
+
+  <script>
+    function startActivity() {
+      const links = [
+        {url: "https://wordwall.net/tc/resource/100613340", name: "第 1 組"},
+        {url: "https://wordwall.net/tc/resource/100702179", name: "第 2 組"},
+        {url: "https://wordwall.net/tc/resource/100762664", name: "第 3 組"},
+      ];
+
+      // 隨機挑一組
+      const selected = links[Math.floor(Math.random() * links.length)];
+
+      // 顯示結果文字
+      const resultDiv = document.getElementById("result");
+      resultDiv.textContent = `🎉 你被分配到 ${selected.name}！3 秒後將自動前往測驗頁面...`;
+      resultDiv.style.display = "block";
+
+      // 隱藏按鈕
+      document.getElementById("startBtn").style.display = "none";
+
+      // 3 秒後跳轉
+      setTimeout(() => {
+        window.location.href = selected.url;
+      }, 3000);
+    }
+  </script>
+</head>
+
+<body>
+  <h1>📘 生成式AI學習夥伴挑戰活動</h1>
+  <p>系統將隨機分配你到其中一組題目，每位同學都可能拿到不同版本喔！</p>
+  <button id="startBtn" onclick="startActivity()">開始挑戰</button>
+  <div id="result" class="result"></div>
+</body>
+</html>
